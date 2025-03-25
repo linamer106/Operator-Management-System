@@ -1,5 +1,7 @@
 package nz.ac.auckland.se281;
 
+import nz.ac.auckland.se281.Types.Location;
+
 public class OperatorManagementSystem {
 
   // Do not change the parameters of the constructor
@@ -61,8 +63,10 @@ public class OperatorManagementSystem {
 
   public void createOperator(String operatorName, String location) {
 
-    MessageCli.OPERATOR_CREATED.printMessage(
-        operatorName); // still need the rest of the second and third %s thing
+    Location locationFound = Location.fromString(location);
+    String locationAsString = locationFound.getFullName();
+    MessageCli.OPERATOR_CREATED.printMessage(operatorName, "smth", locationAsString);
+    // still need the rest of the second and third %s thing
     // want for test case 2:"Successfully created operator 'West Auckland Camel Treks'"
     // messageCli:          "Successfully created operator '%s' ('%s') located in '%s'."
   }
