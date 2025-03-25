@@ -61,6 +61,8 @@ public class OperatorManagementSystem {
 
   public void createOperator(String operatorName, String location) {
 
+    MessageCli.OPERATOR_CREATED.printMessage(
+        operatorName); // still need the rest of the second and third %s thing
     // want for test case 2:"Successfully created operator 'West Auckland Camel Treks'"
     // messageCli:          "Successfully created operator '%s' ('%s') located in '%s'."
   }
