@@ -55,11 +55,15 @@ public class OperatorManagementSystem {
     ✭ You do not need to worry about test cases where there are multiple errors in the same command. You can assume that the user will always type in a command that has only one error at most.
                   */
 
-    System.out.println("There are no matching operators found.");
+    MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
     // still need case where there are operators
   }
 
-  public void createOperator(String operatorName, String location) {}
+  public void createOperator(String operatorName, String location) {
+
+    // want for test case 2:"Successfully created operator 'West Auckland Camel Treks'"
+    // messageCli:          "Successfully created operator '%s' ('%s') located in '%s'."
+  }
 
   public void viewActivities(String operatorId) {
     // TODO implement
