@@ -16,32 +16,48 @@ public class OperatorManagementSystem {
   public void searchOperators(String keyword) {
     if (listOfOperators.isEmpty()) {
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+    }
 
-      if (keyword == "*") { // what about null?
-        if (listOfOperators.size() == 1) {
+    if ("*".equals(keyword)) { // what about null?
+      ArrayList<String> operatorInListList = new ArrayList<>();
+
+      for (Operators operatorInList : listOfOperators) {
+        operatorInListList.add(
+            MessageCli.OPERATOR_ENTRY.getMessage(
+                operatorInList.getOperatorName(),
+                operatorInList.getOperatorCode(),
+                operatorInList.getLocationName().getFullName()));
+
+        if (operatorInListList.size() == 1) {
           MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-          System.out.println(listOfOperators);
+          for (String itemsInOperatorList : operatorInListList) {
+            System.out.println(itemsInOperatorList);
+          }
         } else {
-          String numberOfMatchingItems = String.valueOf(listOfOperators.size());
-          MessageCli.OPERATORS_FOUND.printMessage("are", numberOfMatchingItems, "s", ":");
-          System.out.println(listOfOperators);
+          MessageCli.OPERATORS_FOUND.printMessage(
+              "are", String.valueOf(operatorInListList.size()), "s", ":");
+          for (String itemsInOperatorList : operatorInListList) {
+            System.out.println(itemsInOperatorList);
+          }
         }
-      } else if (listOfOperators.contains(keyword)) {
-        if (listOfOperators.size() == 1) {
-          MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-          System.out.println(listOfOperators);
-        } else {
-          ArrayList<String> matchingItemsList = new ArrayList<>();
+      }
+    } else if (listOfOperators.contains(keyword)) {
+      ArrayList<String> matchingItemsList = new ArrayList<>();
+      for (Operators matchingOperator : listOfOperators) {
+        if (matchingOperator.getLocationName().getFullName().contains(keyword)
+            || matchingOperator.getOperatorName().contains(keyword)) {
+          matchingItemsList.add(
+              MessageCli.OPERATOR_ENTRY.getMessage(
+                  matchingOperator.getOperatorName(),
+                  matchingOperator.getOperatorCode(),
+                  matchingOperator.getLocationName().getFullName()));
 
-          for (Operators matchingOperator : listOfOperators) {
-            if (matchingOperator.getLocationName().getFullName().contains(keyword)
-                || matchingOperator.getOperatorName().contains(keyword)) {
-              matchingItemsList.add(
-                  MessageCli.OPERATOR_ENTRY.getMessage(
-                      matchingOperator.getOperatorName(),
-                      matchingOperator.getOperatorCode(),
-                      matchingOperator.getLocationName().getFullName()));
+          if (matchingItemsList.size() == 1) {
+            MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+            for (String itemInMatchList : matchingItemsList) {
+              System.out.println(itemInMatchList);
             }
+          } else {
             MessageCli.OPERATORS_FOUND.printMessage(
                 "are", String.valueOf(matchingItemsList.size()), "s", ":");
             for (String itemInMatchList : matchingItemsList) {
