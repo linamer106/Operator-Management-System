@@ -96,12 +96,15 @@ public class OperatorManagementSystem {
     for (String word : operatorNameArrayofSeparateWords) {
       locationAbbreviation = locationAbbreviation.concat(String.valueOf(word.charAt(0)));
     }
+    String locationCode =
+        (locationAbbreviation + "-" + locationFound.getLocationAbbreviation() + "-" + "001");
+    // should the 001 be updated? yes
+    /*"Successfully created operator 'West Auckland Camel Treks' ('WACT-AKL-001') located in"
+    + " 'Auckland | Tāmaki Makaurau'."); */
+    // "Successfully created operator '%s' ('%s') located in '%s'."
 
     // char c = locationAbbreviation.charAt(0);
-    MessageCli.OPERATOR_CREATED.printMessage(operatorName, locationAbbreviation, locationAsString);
-    // still need the rest of the third %s thing
-    // want for test case 2:"Successfully created operator 'West Auckland Camel Treks'"
-    // messageCli:          "Successfully created operator '%s' ('%s') located in '%s'."
+    MessageCli.OPERATOR_CREATED.printMessage(operatorName, locationCode, locationAsString);
   }
 
   public void viewActivities(String operatorId) {
