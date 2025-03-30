@@ -1,25 +1,28 @@
 package nz.ac.auckland.se281;
 
+import nz.ac.auckland.se281.Types.Location;
+
 class Operators {
 
   private String operatorName;
-  private String locationFound;
+  private Location locationFound;
   private String locationAbbreviation;
-  private int counter = 1;
+  private int counter;
 
   // public Operators() {
   //   this.operatorName = "";
   //   this.location = ""; //why do this again?
   // }
 
-  public Operators(String operatorName, String locationFound, String locationAbbreviation) {
+  public Operators(String operatorName, Location locationFound, int counter) {
+
     this.operatorName = operatorName;
     this.locationFound = locationFound;
-    this.locationAbbreviation = locationAbbreviation;
+    this.locationAbbreviation = locationFound.getLocationAbbreviation();
   }
 
-  private String getNextCode() { // should be private or public?
-    return String.format("%03d", counter++); // Format as 3-digit with leading zeros
+  public String getNextCode(int counter) { // should be private or public?
+    return String.format("%03d", counter); // Format as 3-digit with leading zeros
   }
 
   private String getOperatorCode() {
@@ -29,7 +32,7 @@ class Operators {
     for (String word : operatorNameArrayofSeparateWords) {
       operatorAbbreviation = operatorAbbreviation.concat(String.valueOf(word.charAt(0)));
     }
-    String operatorNumber = getNextCode();
+    String operatorNumber = getNextCode(counter);
     String locationCode =
         (operatorAbbreviation + "-" + locationAbbreviation + "-" + operatorNumber);
     return locationCode;
@@ -37,6 +40,8 @@ class Operators {
 
   public void creationMessage() {
     MessageCli.OPERATOR_CREATED.printMessage(
-        operatorName, getOperatorCode(), locationFound); // why does private not make this work?
+        operatorName,
+        getOperatorCode(),
+        locationFound.getFullName()); // why does private not make this work?
   }
 }
