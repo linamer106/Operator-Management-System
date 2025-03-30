@@ -27,13 +27,28 @@ public class OperatorManagementSystem {
           System.out.println(listOfOperators);
         }
       } else if (listOfOperators.contains(keyword)) {
-      } else if (listOfOperators.size() == 1) {
-        MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-        System.out.println(listOfOperators);
-      } else {
-        String numberOfMatchingItems = String.valueOf(listOfOperators.size());
-        MessageCli.OPERATORS_FOUND.printMessage("are", numberOfMatchingItems, "s", ":");
-        System.out.println(listOfOperators);
+        if (listOfOperators.size() == 1) {
+          MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+          System.out.println(listOfOperators);
+        } else {
+          ArrayList<String> matchingItemsList = new ArrayList<>();
+
+          for (Operators matchingOperator : listOfOperators) {
+            if (matchingOperator.getLocationName().getFullName().contains(keyword)
+                || matchingOperator.getOperatorName().contains(keyword)) {
+              matchingItemsList.add(
+                  MessageCli.OPERATOR_ENTRY.getMessage(
+                      matchingOperator.getOperatorName(),
+                      matchingOperator.getOperatorCode(),
+                      matchingOperator.getLocationName().getFullName()));
+            }
+            MessageCli.OPERATORS_FOUND.printMessage(
+                "are", String.valueOf(matchingItemsList.size()), "s", ":");
+            for (String itemInMatchList : matchingItemsList) {
+              System.out.println(itemInMatchList);
+            }
+          }
+        }
       }
     }
   }
@@ -114,12 +129,12 @@ public class OperatorManagementSystem {
   public void createOperator(String operatorName, String location) {
     Location locationFound = Location.fromString(location);
     // creating a new operator:
-    int locationCounter = 0;
+    int locationCounter = 1;
     if (counter.containsKey(locationFound)) {
       locationCounter = counter.get(locationFound) + 1;
       counter.put(locationFound, locationCounter);
     } else {
-      counter.put(locationFound, locationCounter);
+      counter.put(locationFound, locationCounter); // still need this if initial is 1?
     }
     Operators newOperator = new Operators(operatorName, locationFound, locationCounter);
     listOfOperators.add(newOperator);

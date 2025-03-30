@@ -19,13 +19,14 @@ class Operators {
     this.operatorName = operatorName;
     this.locationFound = locationFound;
     this.locationAbbreviation = locationFound.getLocationAbbreviation();
+    this.counter = counter;
   }
 
   public String getNextCode(int counter) { // should be private or public?
     return String.format("%03d", counter); // Format as 3-digit with leading zeros
   }
 
-  private String getOperatorCode() {
+  public String getOperatorCode() {
     String[] operatorNameArrayofSeparateWords = operatorName.split(" ");
     String operatorAbbreviation =
         ""; // did I need to make a new arraylist for this? or is it somehow made?
@@ -43,5 +44,13 @@ class Operators {
         operatorName,
         getOperatorCode(),
         locationFound.getFullName()); // why does private not make this work?
+  }
+
+  public Location getLocationName() {
+    return this.locationFound;
+  }
+
+  public String getOperatorName() {
+    return this.operatorName;
   }
 }
