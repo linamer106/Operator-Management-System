@@ -27,11 +27,11 @@ class Operators {
     String operatorAbbreviation =
         ""; // did I need to make a new arraylist for this? or is it somehow made?
     for (String word : operatorNameArrayofSeparateWords) {
-      locationAbbreviation = locationAbbreviation.concat(String.valueOf(word.charAt(0)));
+      operatorAbbreviation = operatorAbbreviation.concat(String.valueOf(word.charAt(0)));
     }
     String operatorNumber = getNextCode();
     String locationCode =
-        (locationAbbreviation + "-" + locationAbbreviation + "-" + operatorNumber);
+        (operatorAbbreviation + "-" + locationAbbreviation + "-" + operatorNumber);
     return locationCode;
   }
 
