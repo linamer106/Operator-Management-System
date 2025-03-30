@@ -1,8 +1,11 @@
 package nz.ac.auckland.se281;
 
+import java.util.ArrayList;
 import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
+
+  ArrayList<Operators> listOfOperators = new ArrayList<Operators>();
 
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
@@ -88,23 +91,13 @@ public class OperatorManagementSystem {
    // still need case where there are operators*/
 
   public void createOperator(String operatorName, String location) {
-
     Location locationFound = Location.fromString(location);
     String locationAsString = locationFound.getFullName();
-    String[] operatorNameArrayofSeparateWords = operatorName.split(" ");
-    String locationAbbreviation = "";
-    for (String word : operatorNameArrayofSeparateWords) {
-      locationAbbreviation = locationAbbreviation.concat(String.valueOf(word.charAt(0)));
-    }
-    String locationCode =
-        (locationAbbreviation + "-" + locationFound.getLocationAbbreviation() + "-" + "001");
-    // should the 001 be updated? yes
-    /*"Successfully created operator 'West Auckland Camel Treks' ('WACT-AKL-001') located in"
-    + " 'Auckland | Tāmaki Makaurau'."); */
-    // "Successfully created operator '%s' ('%s') located in '%s'."
-
-    // char c = locationAbbreviation.charAt(0);
-    MessageCli.OPERATOR_CREATED.printMessage(operatorName, locationCode, locationAsString);
+    // creating a new operator:
+    Operators newOperator =
+        new Operators(operatorName, locationAsString, locationFound.getLocationAbbreviation());
+    listOfOperators.add(newOperator);
+    newOperator.creationMessage();
   }
 
   public void viewActivities(String operatorId) {
