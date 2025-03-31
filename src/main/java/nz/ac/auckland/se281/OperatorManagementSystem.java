@@ -31,18 +31,23 @@ public class OperatorManagementSystem {
                 operatorInList.getOperatorCode(),
                 operatorInList.getLocationName().getFullName()));
       }
-      // the OPERATORS_FOUND message changes depending on the number of items in list:
-      if (operatorInListList.size() == 1) {
-        MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-      } else {
-        MessageCli.OPERATORS_FOUND.printMessage(
-            "are", String.valueOf(operatorInListList.size()), "s", ":");
-      }
-      // printing out all the operators in list:
-      for (String itemsInOperatorList : operatorInListList) {
-        System.out.println(itemsInOperatorList);
-      }
 
+      if (operatorInListList.isEmpty()) { // test this!!!
+        MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+        return;
+      } else {
+        // the OPERATORS_FOUND message changes depending on the number of items in list:
+        if (operatorInListList.size() == 1) {
+          MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+        } else {
+          MessageCli.OPERATORS_FOUND.printMessage(
+              "are", String.valueOf(operatorInListList.size()), "s", ":");
+        }
+        // printing out all the operators in list:
+        for (String itemsInOperatorList : operatorInListList) {
+          System.out.println(itemsInOperatorList);
+        }
+      }
     }
     // creating a list of operators that have the 'keyword' in them:
     else {
@@ -52,12 +57,12 @@ public class OperatorManagementSystem {
                 .getLocationName()
                 .getFullName()
                 .toLowerCase()
-                .contains(keyword.toLowerCase())
+                .contains(keyword.trim().toLowerCase())
             || matchingOperator
                 .getLocationName()
                 .getLocationAbbreviation()
                 .toLowerCase()
-                .contains(keyword.toLowerCase())
+                .contains(keyword.trim().toLowerCase())
             || matchingOperator.getOperatorName().toLowerCase().contains(keyword.toLowerCase())) {
           matchingItemsList.add(
               MessageCli.OPERATOR_ENTRY.getMessage(
@@ -66,16 +71,22 @@ public class OperatorManagementSystem {
                   matchingOperator.getLocationName().getFullName()));
         }
       }
-      // the OPERATORS_FOUND message changes depending on number of items in matchingItemList:
-      if (matchingItemsList.size() == 1) {
-        MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+
+      if (matchingItemsList.isEmpty()) { // test this!!!
+        MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+        return;
       } else {
-        MessageCli.OPERATORS_FOUND.printMessage(
-            "are", String.valueOf(matchingItemsList.size()), "s", ":");
-      }
-      // printing out the matchingItemList:
-      for (String itemInMatchList : matchingItemsList) {
-        System.out.println(itemInMatchList);
+        // the OPERATORS_FOUND message changes depending on number of items in matchingItemList:
+        if (matchingItemsList.size() == 1) {
+          MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+        } else {
+          MessageCli.OPERATORS_FOUND.printMessage(
+              "are", String.valueOf(matchingItemsList.size()), "s", ":");
+        }
+        // printing out the matchingItemList:
+        for (String itemInMatchList : matchingItemsList) {
+          System.out.println(itemInMatchList);
+        }
       }
     }
   }
