@@ -48,8 +48,17 @@ public class OperatorManagementSystem {
     else {
       ArrayList<String> matchingItemsList = new ArrayList<>();
       for (Operators matchingOperator : listOfOperators) {
-        if (matchingOperator.getLocationName().getFullName().contains(keyword)
-            || matchingOperator.getOperatorName().contains(keyword)) {
+        if (matchingOperator
+                .getLocationName()
+                .getFullName()
+                .toLowerCase()
+                .contains(keyword.toLowerCase())
+            || matchingOperator
+                .getLocationName()
+                .getLocationAbbreviation()
+                .toLowerCase()
+                .contains(keyword.toLowerCase())
+            || matchingOperator.getOperatorName().toLowerCase().contains(keyword.toLowerCase())) {
           matchingItemsList.add(
               MessageCli.OPERATOR_ENTRY.getMessage(
                   matchingOperator.getOperatorName(),
