@@ -16,6 +16,7 @@ public class OperatorManagementSystem {
   public void searchOperators(String keyword) {
     if (listOfOperators.isEmpty()) {
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+      return;
     }
 
     if ("*".equals(keyword)) { // what about null?
@@ -27,21 +28,19 @@ public class OperatorManagementSystem {
                 operatorInList.getOperatorName(),
                 operatorInList.getOperatorCode(),
                 operatorInList.getLocationName().getFullName()));
-
-        if (operatorInListList.size() == 1) {
-          MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-          for (String itemsInOperatorList : operatorInListList) {
-            System.out.println(itemsInOperatorList);
-          }
-        } else {
-          MessageCli.OPERATORS_FOUND.printMessage(
-              "are", String.valueOf(operatorInListList.size()), "s", ":");
-          for (String itemsInOperatorList : operatorInListList) {
-            System.out.println(itemsInOperatorList);
-          }
-        }
       }
-    } else if (listOfOperators.contains(keyword)) {
+
+      if (operatorInListList.size() == 1) {
+        MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+      } else {
+        MessageCli.OPERATORS_FOUND.printMessage(
+            "are", String.valueOf(operatorInListList.size()), "s", ":");
+      }
+      for (String itemsInOperatorList : operatorInListList) {
+        System.out.println(itemsInOperatorList);
+      }
+
+    } else {
       ArrayList<String> matchingItemsList = new ArrayList<>();
       for (Operators matchingOperator : listOfOperators) {
         if (matchingOperator.getLocationName().getFullName().contains(keyword)
@@ -51,19 +50,16 @@ public class OperatorManagementSystem {
                   matchingOperator.getOperatorName(),
                   matchingOperator.getOperatorCode(),
                   matchingOperator.getLocationName().getFullName()));
+        }
 
-          if (matchingItemsList.size() == 1) {
-            MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-            for (String itemInMatchList : matchingItemsList) {
-              System.out.println(itemInMatchList);
-            }
-          } else {
-            MessageCli.OPERATORS_FOUND.printMessage(
-                "are", String.valueOf(matchingItemsList.size()), "s", ":");
-            for (String itemInMatchList : matchingItemsList) {
-              System.out.println(itemInMatchList);
-            }
-          }
+        if (matchingItemsList.size() == 1) {
+          MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+        } else {
+          MessageCli.OPERATORS_FOUND.printMessage(
+              "are", String.valueOf(matchingItemsList.size()), "s", ":");
+        }
+        for (String itemInMatchList : matchingItemsList) {
+          System.out.println(itemInMatchList);
         }
       }
     }
