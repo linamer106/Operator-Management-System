@@ -15,14 +15,15 @@ public class OperatorManagementSystem {
   public OperatorManagementSystem() {}
 
   public void searchOperators(String keyword) {
-    if (listOfOperators.isEmpty()) {
+    if (listOfOperators.isEmpty()) { // test this!!!
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
       return;
     }
 
+    // if insert * you display all Operators:
     if ("*".equals(keyword)) { // what about null?
       ArrayList<String> operatorInListList = new ArrayList<>();
-
+      // creating a list of all operators in list
       for (Operators operatorInList : listOfOperators) {
         operatorInListList.add(
             MessageCli.OPERATOR_ENTRY.getMessage(
@@ -30,18 +31,21 @@ public class OperatorManagementSystem {
                 operatorInList.getOperatorCode(),
                 operatorInList.getLocationName().getFullName()));
       }
-
+      // the OPERATORS_FOUND message changes depending on the number of items in list:
       if (operatorInListList.size() == 1) {
         MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
       } else {
         MessageCli.OPERATORS_FOUND.printMessage(
             "are", String.valueOf(operatorInListList.size()), "s", ":");
       }
+      // printing out all the operators in list:
       for (String itemsInOperatorList : operatorInListList) {
         System.out.println(itemsInOperatorList);
       }
 
-    } else {
+    }
+    // creating a list of operators that have the 'keyword' in them:
+    else {
       ArrayList<String> matchingItemsList = new ArrayList<>();
       for (Operators matchingOperator : listOfOperators) {
         if (matchingOperator.getLocationName().getFullName().contains(keyword)
@@ -53,34 +57,38 @@ public class OperatorManagementSystem {
                   matchingOperator.getLocationName().getFullName()));
         }
       }
-
+      // the OPERATORS_FOUND message changes depending on number of items in matchingItemList:
       if (matchingItemsList.size() == 1) {
         MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
       } else {
         MessageCli.OPERATORS_FOUND.printMessage(
             "are", String.valueOf(matchingItemsList.size()), "s", ":");
       }
+      // printing out the matchingItemList:
       for (String itemInMatchList : matchingItemsList) {
         System.out.println(itemInMatchList);
       }
     }
   }
 
-  /*Code requirements:
+  public void createOperator(
+      String operatorName, String location /*how come this is string not Location type??*/) {
+    // operatorName must be 3 characters minimum:
+    if (operatorName.trim().length() < 3) {
+      MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.printMessage(operatorName);
+      return;
+    }
+    /* The user can type in the location in any combination of upper and lower case letters,
+    using either the te reo Māori or English name,
+    or the location’s abbreviation but Location enum are the only acceptable locations.*/
+    if (Location.fromString(location) == null) {
+      MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(location);
+      return;
+      // eh ay takeed!!!
+    }
 
-           When a new operator is created, it should be added to the system. The arguments have the following requirements:
-       Edit <OPERATOR_NAME>
-       Must be at least 3 characters long (surrounding spaces are not counted).
-       You will notice the use of single quotes in the test cases. This is because the operator name can be a single word (in which case the single quotes are optional), or multiple words (in which case the single quotes are required). You don’t need to worry about this, as the code provided already handles this and gives you the full name regardless.
-       Edit <LOCATION>
-       The list of acceptable locations is provided in the Location enum in the Types.java file.
-       The user can type in the location in any combination of upper and lower case letters, using either the te reo Māori or English name, or the location’s abbreviation. For example, the user can type in Auckland, auckland, Tāmaki Makaurau, tāmaki makaurau, AKL, or akl for the location Auckland | Tāmaki Makaurau.
-       Have a look at the fromString method in the Location enum to see how you can convert a string to a Location enum value. This will be useful. For example, Location.fromString("akl") will return Location.AUCKLAND.
-       There are a few other requirements that you need to consider, which are explained below.
-  */
-
-  public void createOperator(String operatorName, String location) {
     Location locationFound = Location.fromString(location);
+
     // creating a new operator:
     int locationCounter = 1;
     if (counter.containsKey(locationFound)) {
