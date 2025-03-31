@@ -7,8 +7,9 @@ import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
 
-  ArrayList<Operators> listOfOperators = new ArrayList<Operators>();
-  Map<Location, Integer> counter = new HashMap<>();
+  private ArrayList<Operators> listOfOperators =
+      new ArrayList<Operators>(); // now style fixed or different issue?
+  private Map<Location, Integer> counter = new HashMap<>();
 
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
@@ -51,16 +52,16 @@ public class OperatorManagementSystem {
                   matchingOperator.getOperatorCode(),
                   matchingOperator.getLocationName().getFullName()));
         }
+      }
 
-        if (matchingItemsList.size() == 1) {
-          MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-        } else {
-          MessageCli.OPERATORS_FOUND.printMessage(
-              "are", String.valueOf(matchingItemsList.size()), "s", ":");
-        }
-        for (String itemInMatchList : matchingItemsList) {
-          System.out.println(itemInMatchList);
-        }
+      if (matchingItemsList.size() == 1) {
+        MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+      } else {
+        MessageCli.OPERATORS_FOUND.printMessage(
+            "are", String.valueOf(matchingItemsList.size()), "s", ":");
+      }
+      for (String itemInMatchList : matchingItemsList) {
+        System.out.println(itemInMatchList);
       }
     }
   }
