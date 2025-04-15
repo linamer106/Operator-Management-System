@@ -134,7 +134,27 @@ public class OperatorManagementSystem {
   }
 
   public void viewActivities(String operatorId) {
+
+    // test case1:
+    for (Operators matchingOperator : listOfOperators) {
+      if (!(matchingOperator
+              .getLocationName()
+              .getFullName()
+              .toLowerCase()
+              .contains(operatorId.trim().toLowerCase())
+          || matchingOperator
+              .getLocationName()
+              .getLocationAbbreviation()
+              .toLowerCase()
+              .contains(operatorId.trim().toLowerCase())
+          || matchingOperator.getOperatorName().toLowerCase().contains(operatorId.toLowerCase()))) {
+        MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
+        return;
+      }
+    }
+
     // /////////////////////////////////////
+    // test case2:
     if (listOfActivities.isEmpty()) { // test this!!!
       MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
       return;
