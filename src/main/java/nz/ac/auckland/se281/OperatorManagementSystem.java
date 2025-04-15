@@ -10,6 +10,7 @@ public class OperatorManagementSystem {
   private ArrayList<Operators> listOfOperators =
       new ArrayList<Operators>(); // now style fixed or different issue?
   private Map<Location, Integer> counter = new HashMap<>();
+  private ArrayList<Activity> listOfActivities = new ArrayList<Activity>();
 
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
@@ -133,7 +134,42 @@ public class OperatorManagementSystem {
   }
 
   public void viewActivities(String operatorId) {
-    // TODO implement
+    // /////////////////////////////////////
+    if (listOfActivities.isEmpty()) { // test this!!!
+      MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+      return;
+    }
+
+    // // if insert * you display all Operators:
+    // if ("*".equals(keyword)) { // what about null?
+    //   ArrayList<String> operatorInListList = new ArrayList<>();
+    //   // creating a list of all operators in list
+    //   for (Operators operatorInList : listOfOperators) {
+    //     operatorInListList.add(
+    //         MessageCli.OPERATOR_ENTRY.getMessage(
+    //             operatorInList.getOperatorName(),
+    //             operatorInList.getOperatorCode(),
+    //             operatorInList.getLocationName().getFullName()));
+    //   }
+
+    //   if (operatorInListList.isEmpty()) { // test this!!!
+    //     MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+    //     return;
+    //   } else {
+    //     // the OPERATORS_FOUND message changes depending on the number of items in list:
+    //     if (operatorInListList.size() == 1) {
+    //       MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+    //     } else {
+    //       MessageCli.OPERATORS_FOUND.printMessage(
+    //           "are", String.valueOf(operatorInListList.size()), "s", ":");
+    //     }
+    //     // printing out all the operators in list:
+    //     for (String itemsInOperatorList : operatorInListList) {
+    //       System.out.println(itemsInOperatorList);
+    //     }
+    //   }
+    // }
+    /////////////////////////////////////
   }
 
   // .split() thn access char1 of each
