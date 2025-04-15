@@ -194,7 +194,11 @@ public class OperatorManagementSystem {
 
   // .split() thn access char1 of each
   public void createActivity(String activityName, String activityType, String operatorId) {
-    // TODO implement
+    // min 3 characters:
+    if (activityName.trim().length() < 3) {
+      MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
+      return;
+    }
   }
 
   public void searchActivities(String keyword) {
