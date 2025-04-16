@@ -63,4 +63,8 @@ class Operators {
   public void addActivity(Activity activity) {
     this.listOfActivities.add(activity);
   }
+
+  public ArrayList<Activity> getListOfActivities() {
+    return this.listOfActivities;
+  }
 }

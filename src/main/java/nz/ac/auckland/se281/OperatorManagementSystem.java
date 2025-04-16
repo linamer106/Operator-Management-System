@@ -147,49 +147,29 @@ public class OperatorManagementSystem {
           MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
           return;
         }
-        break;
-      } else {
-        MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
+        if (operator.getListOfActivities().size() == 1) {
+          // ACTIVITIES_FOUND("There %s %s matching activit%s found%s"),
+          MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
+        } else {
+          MessageCli.ACTIVITIES_FOUND.printMessage(
+              "are", String.valueOf(operator.getListOfActivities().size()), "s", ":");
+        }
+
+        // printing out all the activities in list for operator:
+        for (Activity activitiesInActivityList : operator.getListOfActivities()) {
+          // String activityAsString = activitiesInActivityList.toString();
+          // ("  * %s: [%s/%s] offered by %s"),
+          MessageCli.ACTIVITY_ENTRY.printMessage(
+              activitiesInActivityList.getActivityName(),
+              activitiesInActivityList.getActivityCode(operator),
+              activitiesInActivityList.getActivityType(),
+              operator.getOperatorName()); // CHANGEEEEEEEEEE
+        }
         return;
       }
     }
-
-    // test case2:
-    // if (operator.isListOfActivitiesEmpty()) { // test this!!!
-    //   MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
-    //   return;
-    // }
-
-    // // if insert * you display all Operators:
-    // if ("*".equals(keyword)) { // what about null?
-    //   ArrayList<String> operatorInListList = new ArrayList<>();
-    //   // creating a list of all operators in list
-    //   for (Operators operatorInList : listOfOperators) {
-    //     operatorInListList.add(
-    //         MessageCli.OPERATOR_ENTRY.getMessage(
-    //             operatorInList.getOperatorName(),
-    //             operatorInList.getOperatorCode(),
-    //             operatorInList.getLocationName().getFullName()));
-    //   }
-
-    //   if (operatorInListList.isEmpty()) { // test this!!!
-    //     MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
-    //     return;
-    //   } else {
-    //     // the OPERATORS_FOUND message changes depending on the number of items in list:
-    //     if (operatorInListList.size() == 1) {
-    //       MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-    //     } else {
-    //       MessageCli.OPERATORS_FOUND.printMessage(
-    //           "are", String.valueOf(operatorInListList.size()), "s", ":");
-    //     }
-    //     // printing out all the operators in list:
-    //     for (String itemsInOperatorList : operatorInListList) {
-    //       System.out.println(itemsInOperatorList);
-    //     }
-    //   }
-    // }
-    /////////////////////////////////////
+    MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
+    return;
   }
 
   // .split() thn access char1 of each
@@ -207,7 +187,9 @@ public class OperatorManagementSystem {
           .trim()
           .toLowerCase()
           .contains(operatorCode.trim().toLowerCase())) {
-        Activity newActivity = new Activity(activityName, activityType, operatorCode); // continue
+        int nextActivityNumber = matchingOperator.getListOfActivities().size() + 1;
+        Activity newActivity =
+            new Activity(activityName, activityType, operatorCode, nextActivityNumber); // continue
 
         MessageCli.ACTIVITY_CREATED.printMessage(
             activityName,
