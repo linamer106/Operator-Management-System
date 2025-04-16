@@ -204,8 +204,37 @@ public class OperatorManagementSystem {
     return;
   }
 
-  public void searchActivities(String keyword) {
-    // TODO implement
+  public void searchActivities(
+      String keyword) { // try again later to make a searchable function to avoid repetition
+    // how to implement this? ACTIVITY_NOT_FOUND("Activity not found: '%s' is an invalid activity
+    // ID."),
+    ArrayList<String> matchingActivities = new ArrayList<>();
+
+    for (Operators operator : listOfOperators) {
+      for (Activity activity : operator.getListOfActivities()) {
+        if (activity.getActivityName().toLowerCase().contains(keyword.toLowerCase())
+            || activity.getActivityType().toLowerCase().contains(keyword.toLowerCase())
+            || operator
+                .getLocationName()
+                .getFullName()
+                .toLowerCase()
+                .contains(keyword.toLowerCase())) {
+          matchingActivities.add(
+              MessageCli.ACTIVITY_ENTRY.getMessage(
+                  activity.getActivityName(),
+                  activity.getActivityCode(operator),
+                  activity.getActivityType(),
+                  operator.getOperatorName()));
+        }
+      }
+    }
+
+    if (matchingActivities.isEmpty()) {
+      MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+    }
+    for (String activity : matchingActivities) {
+      System.out.println(activity);
+    }
   }
 
   public void addPublicReview(String activityId, String[] options) {
