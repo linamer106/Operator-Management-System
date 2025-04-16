@@ -10,7 +10,6 @@ public class OperatorManagementSystem {
   private ArrayList<Operators> listOfOperators =
       new ArrayList<Operators>(); // now style fixed or different issue?
   private Map<Location, Integer> counter = new HashMap<>();
-  private ArrayList<Activity> listOfActivities = new ArrayList<Activity>();
 
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
@@ -134,6 +133,7 @@ public class OperatorManagementSystem {
   }
 
   public void viewActivities(String operatorId) {
+    Operators operator;
 
     // test case1:
     for (Operators matchingOperator : listOfOperators) {
@@ -142,6 +142,11 @@ public class OperatorManagementSystem {
           .trim()
           .toLowerCase()
           .contains(operatorId.trim().toLowerCase())) {
+        operator = matchingOperator;
+        if (operator.isListOfActivitiesEmpty()) { // test this!!!
+          MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+          return;
+        }
         break;
       } else {
         MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
@@ -150,10 +155,10 @@ public class OperatorManagementSystem {
     }
 
     // test case2:
-    if (listOfActivities.isEmpty()) { // test this!!!
-      MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
-      return;
-    }
+    // if (operator.isListOfActivitiesEmpty()) { // test this!!!
+    //   MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+    //   return;
+    // }
 
     // // if insert * you display all Operators:
     // if ("*".equals(keyword)) { // what about null?
@@ -188,7 +193,7 @@ public class OperatorManagementSystem {
   }
 
   // .split() thn access char1 of each
-  public void createActivity(String activityName, String activityType, String operatorId) {
+  public void createActivity(String activityName, String activityType, String operatorCode) {
     // min 3 characters:
     System.out.println(activityName.trim().length());
     if (activityName.trim().length() < 3) {
@@ -201,10 +206,18 @@ public class OperatorManagementSystem {
           .getOperatorCode()
           .trim()
           .toLowerCase()
-          .contains(operatorId.trim().toLowerCase())) {
+          .contains(operatorCode.trim().toLowerCase())) {
+        Activity newActivity = new Activity(activityName, activityType, operatorCode); // continue
+
+        MessageCli.ACTIVITY_CREATED.printMessage(
+            matchingOperator.getOperatorName(),
+            newActivity.getActivityCode(matchingOperator),
+            newActivity.getActivityType(),
+            matchingOperator.getLocationName().getFullName());
+        // Successfully created activity '%s' ('%s': '%s') for '%s'.
         break;
       } else {
-        MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
+        MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorCode);
         return;
       }
     }
