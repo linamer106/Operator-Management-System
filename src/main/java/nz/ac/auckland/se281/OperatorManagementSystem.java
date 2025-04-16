@@ -137,23 +137,18 @@ public class OperatorManagementSystem {
 
     // test case1:
     for (Operators matchingOperator : listOfOperators) {
-      if (!(matchingOperator
-              .getLocationName()
-              .getFullName()
-              .toLowerCase()
-              .contains(operatorId.trim().toLowerCase())
-          || matchingOperator
-              .getLocationName()
-              .getLocationAbbreviation()
-              .toLowerCase()
-              .contains(operatorId.trim().toLowerCase())
-          || matchingOperator.getOperatorName().toLowerCase().contains(operatorId.toLowerCase()))) {
+      if (matchingOperator
+          .getOperatorCode()
+          .trim()
+          .toLowerCase()
+          .contains(operatorId.trim().toLowerCase())) {
+        break;
+      } else {
         MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
         return;
       }
     }
 
-    // /////////////////////////////////////
     // test case2:
     if (listOfActivities.isEmpty()) { // test this!!!
       MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
@@ -198,6 +193,17 @@ public class OperatorManagementSystem {
     if (activityName.trim().length() < 3) {
       MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
       return;
+    }
+
+    for (Operators matchingOperator : listOfOperators) {
+      if (!(matchingOperator
+          .getOperatorCode()
+          .trim()
+          .toLowerCase()
+          .contains(operatorId.trim().toLowerCase()))) {
+        MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(operatorId);
+        return;
+      }
     }
   }
 
