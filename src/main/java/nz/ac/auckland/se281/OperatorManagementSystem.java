@@ -234,6 +234,9 @@ public class OperatorManagementSystem {
     } else {
       if (matchingActivities.size() == 1) {
         MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
+      } else {
+        MessageCli.ACTIVITIES_FOUND.printMessage(
+            "are", String.valueOf(matchingActivities.size()), "ies", ":");
       }
       for (String activity : matchingActivities) {
         System.out.println(activity);
