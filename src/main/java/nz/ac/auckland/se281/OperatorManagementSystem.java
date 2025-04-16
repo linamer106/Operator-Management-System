@@ -197,12 +197,11 @@ public class OperatorManagementSystem {
             newActivity.getActivityType(),
             matchingOperator.getOperatorName());
         // Successfully created activity '%s' ('%s': '%s') for '%s'.
-        break;
-      } else {
-        MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorCode);
-        return;
+        return; // what is the impact if this was break?
       }
     }
+    MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorCode);
+    return;
   }
 
   public void searchActivities(String keyword) {
