@@ -190,18 +190,21 @@ public class OperatorManagementSystem {
   // .split() thn access char1 of each
   public void createActivity(String activityName, String activityType, String operatorId) {
     // min 3 characters:
+    System.out.println(activityName.trim().length());
     if (activityName.trim().length() < 3) {
       MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
       return;
     }
 
-    for (Operators matchingOperator : listOfOperators) {
-      if (!(matchingOperator
+    for (Operators matchingOperator : listOfOperators) { // how to not repeat this
+      if (matchingOperator
           .getOperatorCode()
           .trim()
           .toLowerCase()
-          .contains(operatorId.trim().toLowerCase()))) {
-        MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(operatorId);
+          .contains(operatorId.trim().toLowerCase())) {
+        break;
+      } else {
+        MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
         return;
       }
     }

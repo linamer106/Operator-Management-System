@@ -369,7 +369,7 @@ public class MainTestOLd {
           unpack(
               CREATE_14_OPERATORS,
               CREATE_ACTIVITY,
-              "'Bethells Beach Camel Trek'",
+              "'Bethells Beach Camel Trek'", // how come '' not counted since in ""
               "Adventure",
               "'WACT-AKL-001'",
               EXIT));
