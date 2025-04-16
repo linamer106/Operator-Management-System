@@ -6,9 +6,8 @@ class Activity {
 
   String activityName;
   String operatorCode;
-  int operatorId;
+  int operatorId = 0;
   String activityType;
-  int counterTwo;
 
   public Activity(
       String activityName, String activityType, String operatorCode, int operatorId) { // continue
@@ -27,7 +26,6 @@ class Activity {
   }
 
   public String getOperatorId() {
-    counterTwo++;
     return String.format("%03d", operatorId); // complete
   }
 

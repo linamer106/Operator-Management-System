@@ -152,7 +152,7 @@ public class OperatorManagementSystem {
           MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
         } else {
           MessageCli.ACTIVITIES_FOUND.printMessage(
-              "are", String.valueOf(operator.getListOfActivities().size()), "s", ":");
+              "are", String.valueOf(operator.getListOfActivities().size()), "ies", ":");
         }
 
         // printing out all the activities in list for operator:
@@ -172,7 +172,6 @@ public class OperatorManagementSystem {
     return;
   }
 
-  // .split() thn access char1 of each
   public void createActivity(String activityName, String activityType, String operatorCode) {
     // min 3 characters:
     System.out.println(activityName.trim().length());
@@ -190,6 +189,7 @@ public class OperatorManagementSystem {
         int nextActivityNumber = matchingOperator.getListOfActivities().size() + 1;
         Activity newActivity =
             new Activity(activityName, activityType, operatorCode, nextActivityNumber); // continue
+        matchingOperator.addActivity(newActivity);
 
         MessageCli.ACTIVITY_CREATED.printMessage(
             activityName,
