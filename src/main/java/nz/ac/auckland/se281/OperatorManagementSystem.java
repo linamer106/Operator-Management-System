@@ -210,10 +210,10 @@ public class OperatorManagementSystem {
         Activity newActivity = new Activity(activityName, activityType, operatorCode); // continue
 
         MessageCli.ACTIVITY_CREATED.printMessage(
-            matchingOperator.getOperatorName(),
+            activityName,
             newActivity.getActivityCode(matchingOperator),
             newActivity.getActivityType(),
-            matchingOperator.getLocationName().getFullName());
+            matchingOperator.getOperatorName());
         // Successfully created activity '%s' ('%s': '%s') for '%s'.
         break;
       } else {
