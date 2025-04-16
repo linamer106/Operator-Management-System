@@ -231,9 +231,13 @@ public class OperatorManagementSystem {
 
     if (matchingActivities.isEmpty()) {
       MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
-    }
-    for (String activity : matchingActivities) {
-      System.out.println(activity);
+    } else {
+      if (matchingActivities.size() == 1) {
+        MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
+      }
+      for (String activity : matchingActivities) {
+        System.out.println(activity);
+      }
     }
   }
 
