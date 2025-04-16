@@ -210,21 +210,34 @@ public class OperatorManagementSystem {
     // ID."),
     ArrayList<String> matchingActivities = new ArrayList<>();
 
-    for (Operators operator : listOfOperators) {
-      for (Activity activity : operator.getListOfActivities()) {
-        if (activity.getActivityName().toLowerCase().contains(keyword.toLowerCase())
-            || activity.getActivityType().toLowerCase().contains(keyword.toLowerCase())
-            || operator
-                .getLocationName()
-                .getFullName()
-                .toLowerCase()
-                .contains(keyword.toLowerCase())) {
+    if (keyword.trim().equals("*")) { // trim first?
+      for (Operators operator : listOfOperators) {
+        for (Activity activity : operator.getListOfActivities()) {
           matchingActivities.add(
               MessageCli.ACTIVITY_ENTRY.getMessage(
                   activity.getActivityName(),
                   activity.getActivityCode(operator),
                   activity.getActivityType(),
                   operator.getOperatorName()));
+        }
+      }
+    } else {
+      for (Operators operator : listOfOperators) {
+        for (Activity activity : operator.getListOfActivities()) {
+          if (activity.getActivityName().toLowerCase().contains(keyword.toLowerCase())
+              || activity.getActivityType().toLowerCase().contains(keyword.toLowerCase())
+              || operator
+                  .getLocationName()
+                  .getFullName()
+                  .toLowerCase()
+                  .contains(keyword.toLowerCase())) {
+            matchingActivities.add(
+                MessageCli.ACTIVITY_ENTRY.getMessage(
+                    activity.getActivityName(),
+                    activity.getActivityCode(operator),
+                    activity.getActivityType(),
+                    operator.getOperatorName()));
+          }
         }
       }
     }
