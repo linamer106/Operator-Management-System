@@ -4,16 +4,16 @@ import nz.ac.auckland.se281.Types.ActivityType;
 
 class Activity {
 
-  String activityName;
-  String operatorCode;
-  int operatorId = 0;
-  String activityType;
+  private String activityName;
+  // private String operatorCode;
+  private int operatorId = 0;
+  private String activityType;
 
   public Activity(
       String activityName, String activityType, String operatorCode, int operatorId) { // continue
     this.activityName = activityName;
     this.activityType = ActivityType.fromString(activityType).toString();
-    this.operatorCode = operatorCode;
+    // this.operatorCode = operatorCode;
     this.operatorId = operatorId;
   }
 
