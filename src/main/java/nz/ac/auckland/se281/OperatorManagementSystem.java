@@ -174,6 +174,7 @@ public class OperatorManagementSystem {
 
   public void createActivity(String activityName, String activityType, String operatorCode) {
     // min 3 characters:
+    activityName = activityName.trim();
     System.out.println(activityName.trim().length());
     if (activityName.trim().length() < 3) {
       MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
@@ -209,6 +210,7 @@ public class OperatorManagementSystem {
     // how to implement this? ACTIVITY_NOT_FOUND("Activity not found: '%s' is an invalid activity
     // ID."),
     ArrayList<String> matchingActivities = new ArrayList<>();
+    keyword = keyword.trim();
 
     if (keyword.trim().equals("*")) { // trim first?
       for (Operators operator : listOfOperators) {
@@ -230,7 +232,16 @@ public class OperatorManagementSystem {
                   .getLocationName()
                   .getFullName()
                   .toLowerCase()
-                  .contains(keyword.toLowerCase())) {
+                  .contains(keyword.toLowerCase())
+              || operator
+                  .getLocationName()
+                  .getLocationAbbreviation()
+                  .toLowerCase()
+                  .contains(keyword.toLowerCase())
+              || operator
+                  .getOperatorName()
+                  .toLowerCase()
+                  .contains(keyword.toLowerCase())) { // that last conition keep?
             matchingActivities.add(
                 MessageCli.ACTIVITY_ENTRY.getMessage(
                     activity.getActivityName(),
