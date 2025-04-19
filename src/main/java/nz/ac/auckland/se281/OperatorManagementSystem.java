@@ -275,9 +275,9 @@ public class OperatorManagementSystem {
   Activity thisActivity;
 
   // Method to generate the review ID (But why can't use the one in Review class?)
-  public String getReviewId() {
-    return thisActivity.getActivityCode(null) + "-R" + thisActivity.getNextReviewNumber();
-  }
+  // public String getReviewId() {
+  //   return thisActivity.getActivityCode(null) + "-R" + thisActivity.getNextReviewNumber();
+  // }
 
   public boolean isActivityIdValid(String activityId) {
     // String activityId = activityId.trim();
@@ -315,7 +315,8 @@ public class OperatorManagementSystem {
             activityId, nextReviewNumber, reviewersName, rating, reviewComment, anonymousOrNot);
     // "%s review '%s' added successfully for activity '%s'."
 
-    MessageCli.REVIEW_ADDED.printMessage("Public", getReviewId(), thisActivity.getActivityName());
+    MessageCli.REVIEW_ADDED.printMessage(
+        "Public", newReview.getReviewId(), thisActivity.getActivityName());
   }
 
   public void addPrivateReview(String activityId, String[] options) {
