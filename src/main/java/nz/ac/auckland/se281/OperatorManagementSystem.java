@@ -274,6 +274,11 @@ public class OperatorManagementSystem {
 
   Activity thisActivity;
 
+  // Method to generate the review ID (But why can't use the one in Review class?)
+  public String getReviewId() {
+    return thisActivity.getActivityCode(null) + "-R" + thisActivity.getNextReviewNumber();
+  }
+
   public boolean isActivityIdValid(String activityId) {
     // String activityId = activityId.trim();
     // String[] options; //why are these 2 seen as duplicates?
@@ -289,13 +294,14 @@ public class OperatorManagementSystem {
         }
       }
     }
+
     // invalid activityId:
-    MessageCli.ACTIVITY_NOT_FOUND.printMessage(activityId);
     return false;
   }
 
   public void addPublicReview(String activityId, String[] options) {
     if (!(isActivityIdValid(activityId))) {
+      MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
       return;
     }
 
@@ -306,37 +312,31 @@ public class OperatorManagementSystem {
     String anonymousOrNot = options[1];
     PublicReview newReview =
         new PublicReview(
-            activityId,
-            nextReviewNumber,
-            reviewersName,
-            rating,
-            reviewComment,
-            anonymousOrNot); // continue
-    // activityId,  reviewNumber,  reviewersName,  rating,  reviewComment
+            activityId, nextReviewNumber, reviewersName, rating, reviewComment, anonymousOrNot);
+    // "%s review '%s' added successfully for activity '%s'."
 
-    // matchingOperator.addActivity(newActivity);
-
-    // MessageCli.ACTIVITY_CREATED.printMessage(
-    //   activityName,
-    //   newActivity.getActivityCode(matchingOperator),
-    //   newActivity.getActivityType(),
-    //   matchingOperator.getOperatorName());
+    MessageCli.REVIEW_ADDED.printMessage("Public", getReviewId(), thisActivity.getActivityName());
   }
 
   public void addPrivateReview(String activityId, String[] options) {
     if (!(isActivityIdValid(activityId))) {
+      MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
       return;
     }
   }
 
   public void addExpertReview(String activityId, String[] options) {
     if (!(isActivityIdValid(activityId))) {
+      MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
       return;
     }
   }
 
   public void displayReviews(String activityId) {
-    // TODO implement
+    if (!(isActivityIdValid(activityId))) {
+      MessageCli.ACTIVITY_NOT_FOUND.printMessage(activityId);
+      return;
+    }
   }
 
   public void endorseReview(String reviewId) {
