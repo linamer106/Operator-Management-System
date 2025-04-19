@@ -14,6 +14,10 @@ public class OperatorManagementSystem {
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
 
+  public ArrayList<Operators> getListOfOperators() {
+    return listOfOperators;
+  }
+
   public void searchOperators(String keyword) {
     if (listOfOperators.isEmpty()) { // test this!!!
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
@@ -268,16 +272,54 @@ public class OperatorManagementSystem {
     }
   }
 
+  public boolean isActivityIdValid(String activityId) {
+    // String activityId = activityId.trim();
+    // String[] options; //why are these 2 seen as duplicates?
+    for (Operators operator : listOfOperators) {
+      for (Activity activity : operator.getListOfActivities()) {
+        if (activity
+            .getActivityCode(operator)
+            .toLowerCase()
+            .contains(activityId.trim().toLowerCase())) {
+          return true;
+        }
+      }
+    }
+    // invalid activityId:
+    MessageCli.ACTIVITY_NOT_FOUND.printMessage(activityId);
+    return false;
+  }
+
   public void addPublicReview(String activityId, String[] options) {
-    // TODO implement
+    if (!(isActivityIdValid(activityId))) {
+      return;
+    }
+
+    //     int nextReviewNumber = activity.getListOfReviews().size() + 1;
+    //     String reviewersName = options[0];
+    //     int rating = options[2];
+    //     String reviewComment = options[3];
+    // Review newReview =
+    //   new Review(activityId, nextReviewNumber, reviewersName, rating, reviewComment); // continue
+    // matchingOperator.addActivity(newActivity);
+
+    // MessageCli.ACTIVITY_CREATED.printMessage(
+    //   activityName,
+    //   newActivity.getActivityCode(matchingOperator),
+    //   newActivity.getActivityType(),
+    //   matchingOperator.getOperatorName());
   }
 
   public void addPrivateReview(String activityId, String[] options) {
-    // TODO implement
+    if (!(isActivityIdValid(activityId))) {
+      return;
+    }
   }
 
   public void addExpertReview(String activityId, String[] options) {
-    // TODO implement
+    if (!(isActivityIdValid(activityId))) {
+      return;
+    }
   }
 
   public void displayReviews(String activityId) {
