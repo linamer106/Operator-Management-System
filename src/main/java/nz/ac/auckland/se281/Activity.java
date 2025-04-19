@@ -44,4 +44,8 @@ class Activity {
   public ArrayList<Review> getListOfReviews() {
     return this.listOfReviews;
   }
+
+  public int getNextReviewNumber() {
+    return getListOfReviews().size() + 1; // Format as 3-digit with leading zeros
+  }
 }

@@ -1,8 +1,16 @@
 package nz.ac.auckland.se281;
 
 public class ExpertReview extends Review {
+  String isItRecommended;
 
-  public ExpertReview() {
-    super("", 0, "", 0, "");
+  public ExpertReview(
+      String activityId,
+      int reviewNumber,
+      String reviewersName,
+      String rating,
+      String reviewComment,
+      String isItRecommended) {
+    super(activityId, reviewNumber, reviewersName, rating, reviewComment);
+    this.isItRecommended = isItRecommended;
   }
 }

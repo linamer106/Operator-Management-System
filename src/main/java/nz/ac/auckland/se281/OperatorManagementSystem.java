@@ -272,15 +272,19 @@ public class OperatorManagementSystem {
     }
   }
 
+  Activity thisActivity;
+
   public boolean isActivityIdValid(String activityId) {
     // String activityId = activityId.trim();
     // String[] options; //why are these 2 seen as duplicates?
+
     for (Operators operator : listOfOperators) {
       for (Activity activity : operator.getListOfActivities()) {
         if (activity
             .getActivityCode(operator)
             .toLowerCase()
             .contains(activityId.trim().toLowerCase())) {
+          thisActivity = activity;
           return true;
         }
       }
@@ -295,12 +299,21 @@ public class OperatorManagementSystem {
       return;
     }
 
-    //     int nextReviewNumber = activity.getListOfReviews().size() + 1;
-    //     String reviewersName = options[0];
-    //     int rating = options[2];
-    //     String reviewComment = options[3];
-    // Review newReview =
-    //   new Review(activityId, nextReviewNumber, reviewersName, rating, reviewComment); // continue
+    int nextReviewNumber = thisActivity.getNextReviewNumber();
+    String reviewersName = options[0];
+    String rating = options[2];
+    String reviewComment = options[3];
+    String anonymousOrNot = options[1];
+    PublicReview newReview =
+        new PublicReview(
+            activityId,
+            nextReviewNumber,
+            reviewersName,
+            rating,
+            reviewComment,
+            anonymousOrNot); // continue
+    // activityId,  reviewNumber,  reviewersName,  rating,  reviewComment
+
     // matchingOperator.addActivity(newActivity);
 
     // MessageCli.ACTIVITY_CREATED.printMessage(
