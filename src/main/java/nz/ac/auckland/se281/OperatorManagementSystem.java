@@ -10,6 +10,8 @@ public class OperatorManagementSystem {
   private ArrayList<Operators> listOfOperators =
       new ArrayList<Operators>(); // now style fixed or different issue?
   private Map<Location, Integer> counter = new HashMap<>();
+  ArrayList<String> listOfImages =
+      new ArrayList<String>(); // would this work if ket in expert review class?
 
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
@@ -485,6 +487,10 @@ public class OperatorManagementSystem {
     // since it meets the above conditions, we can upload the image:
     thisReview.isItUploded = true;
     thisReview.imageName = imageName;
+    listOfImages.add(imageName); // would this work if ket in expert review class?
+
+    String joinedName = String.join(",", listOfImages);
+    thisReview.joinedName = joinedName;
 
     MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName, reviewId);
   }

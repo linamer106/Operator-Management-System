@@ -30,7 +30,7 @@ public class ExpertReview extends Review {
       MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
     }
     if (isItUploded) {
-      MessageCli.REVIEW_ENTRY_IMAGES.printMessage(imageName);
+      MessageCli.REVIEW_ENTRY_IMAGES.printMessage(joinedName);
     }
   }
 }

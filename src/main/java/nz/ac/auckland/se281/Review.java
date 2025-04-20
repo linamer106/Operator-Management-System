@@ -14,6 +14,7 @@ public abstract class Review {
   protected boolean isItUploded = false;
   protected String response;
   protected String imageName;
+  protected String joinedName;
 
   public Review(
       String activityId,
