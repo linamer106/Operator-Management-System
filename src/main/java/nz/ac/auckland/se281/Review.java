@@ -31,7 +31,7 @@ public abstract class Review {
   }
 
   private String getReviewNumber() {
-    return String.format("%03d", reviewNumber); // complete
+    return "R" + reviewNumber;
   }
 
   public void displayReview() {

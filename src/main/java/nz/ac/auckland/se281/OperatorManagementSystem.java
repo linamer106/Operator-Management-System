@@ -315,6 +315,8 @@ public class OperatorManagementSystem {
             anonymousOrNot,
             thisActivity);
     // "%s review '%s' added successfully for activity '%s'."
+    // Add the new review to the list of reviews for the activity
+    thisActivity.addReview(newReview);
 
     MessageCli.REVIEW_ADDED.printMessage(
         "Public", newReview.getReviewId(), thisActivity.getActivityName());
@@ -345,6 +347,8 @@ public class OperatorManagementSystem {
             followUpRequest,
             thisActivity);
     // "%s review '%s' added successfully for activity '%s'."
+    // Add the new review to the list of reviews for the activity
+    thisActivity.addReview(newReview);
 
     MessageCli.REVIEW_ADDED.printMessage(
         "Private", newReview.getReviewId(), thisActivity.getActivityName());
@@ -370,6 +374,9 @@ public class OperatorManagementSystem {
             reviewComment,
             wouldRecommend,
             thisActivity);
+
+    // Add the new review to the list of reviews for the activity
+    thisActivity.addReview(newReview);
     // "%s review '%s' added successfully for activity '%s'."
 
     MessageCli.REVIEW_ADDED.printMessage(

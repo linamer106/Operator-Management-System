@@ -35,14 +35,15 @@ public class PrivateReview extends Review {
     // if no follow up required, immediate resolved
     if (followUpRequest.equals("n")) {
       MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
+      return;
     }
 
-    if (!isItResolved) {
-      if (followUpRequest.equals(
-          "y")) { // don't get the ""%s\"" double quotes thing in messagecli oesnt look like that
-        MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(email);
-      }
+    if (!isItResolved
+        && followUpRequest.equals(
+            "y")) { // don't get the ""%s\"" double quotes thing in messagecli oesnt look like that
+      MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(email);
     }
+
     if (isItResolved) {
       MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(response);
     }
