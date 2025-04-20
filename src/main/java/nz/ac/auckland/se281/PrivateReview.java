@@ -2,6 +2,7 @@ package nz.ac.auckland.se281;
 
 public class PrivateReview extends Review {
   String email;
+  Activity thisActivity;
 
   public PrivateReview(
       String activityId,
@@ -9,7 +10,8 @@ public class PrivateReview extends Review {
       String reviewersName,
       String rating,
       String reviewComment,
-      String email) {
+      String email,
+      Activity thisActivity) {
     super(activityId, reviewNumber, reviewersName, rating, reviewComment);
     this.email = email;
   }

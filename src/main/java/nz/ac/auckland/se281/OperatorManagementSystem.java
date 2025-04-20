@@ -272,12 +272,7 @@ public class OperatorManagementSystem {
     }
   }
 
-  Activity thisActivity;
-
-  // Method to generate the review ID (But why can't use the one in Review class?)
-  // public String getReviewId() {
-  //   return thisActivity.getActivityCode(null) + "-R" + thisActivity.getNextReviewNumber();
-  // }
+  Activity thisActivity; // if none it would come up as what?
 
   public boolean isActivityIdValid(String activityId) {
     // String activityId = activityId.trim();
@@ -312,7 +307,13 @@ public class OperatorManagementSystem {
     String anonymousOrNot = options[1];
     PublicReview newReview =
         new PublicReview(
-            activityId, nextReviewNumber, reviewersName, rating, reviewComment, anonymousOrNot);
+            activityId,
+            nextReviewNumber,
+            reviewersName,
+            rating,
+            reviewComment,
+            anonymousOrNot,
+            thisActivity);
     // "%s review '%s' added successfully for activity '%s'."
 
     MessageCli.REVIEW_ADDED.printMessage(

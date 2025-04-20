@@ -1,7 +1,8 @@
 package nz.ac.auckland.se281;
 
 public class PublicReview extends Review {
-  String anonymousOrNot;
+  private String anonymousOrNot;
+  private Activity thisActivity;
 
   public PublicReview(
       String activityId,
@@ -9,8 +10,23 @@ public class PublicReview extends Review {
       String reviewersName,
       String rating,
       String reviewComment,
-      String anonymousOrNot) {
+      String anonymousOrNot,
+      Activity thisActivity) {
     super(activityId, reviewNumber, reviewersName, rating, reviewComment);
-    this.anonymousOrNot = anonymousOrNot;
+    if (anonymousOrNot.equals("y")) { // so this wouldnt work if I used == instead?
+      reviewersName = "Anonymous";
+    }
+  }
+
+  @Override
+  public void displayReview() {
+    super.displayReview();
+    for (Review publicReview : thisActivity.getListOfReviews())
+      MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+          publicReview.rating,
+          "5",
+          "Public",
+          publicReview.getReviewId(),
+          publicReview.reviewersName);
   }
 }
