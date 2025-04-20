@@ -14,6 +14,7 @@ public class PublicReview extends Review {
     if (anonymousOrNot.equals("y")) { // so this wouldnt work if I used == instead?
       this.reviewersName = "Anonymous";
     }
+    this.thisActivity = thisActivity;
   }
 
   @Override

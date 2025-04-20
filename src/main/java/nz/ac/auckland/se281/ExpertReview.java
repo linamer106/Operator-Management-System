@@ -1,7 +1,8 @@
 package nz.ac.auckland.se281;
 
 public class ExpertReview extends Review {
-  private String wouldRecommend;
+  private String wouldRecommend = "";
+  private Activity thisActivity;
 
   public ExpertReview(
       String activityId,
@@ -13,6 +14,7 @@ public class ExpertReview extends Review {
       Activity thisActivity) {
     super(activityId, reviewNumber, reviewersName, rating, reviewComment);
     this.wouldRecommend = wouldRecommend;
+    this.thisActivity = thisActivity;
   }
 
   public String getWouldRecommend() {

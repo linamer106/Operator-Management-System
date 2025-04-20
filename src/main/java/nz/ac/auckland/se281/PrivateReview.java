@@ -1,16 +1,10 @@
 package nz.ac.auckland.se281;
 
 public class PrivateReview extends Review {
-  private String email;
-  private String followUpRequest;
+  private String email = "";
+  private String followUpRequest = "";
+  private Activity thisActivity;
 
-  // activityId,
-  // nextReviewNumber,
-  // reviewersName,
-  // rating,
-  // reviewComment,
-  // email, followUpRequest
-  // thisActivity
   public PrivateReview(
       String activityId,
       int reviewNumber,
@@ -23,6 +17,7 @@ public class PrivateReview extends Review {
     super(activityId, reviewNumber, reviewersName, rating, reviewComment);
     this.email = email;
     this.followUpRequest = followUpRequest;
+    this.thisActivity = thisActivity;
   }
 
   public String getFollowUpRequest() {
