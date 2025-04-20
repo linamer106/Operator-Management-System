@@ -473,7 +473,19 @@ public class OperatorManagementSystem {
   }
 
   public void uploadReviewImage(String reviewId, String imageName) {
-    // TODO implement
+    // checking if reviewId is valid:
+    if (!(isReviewIdValid(reviewId))) {
+      MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
+      return;
+    }
+    // checking if review is of type ExpertReview:
+    if (!(thisReview instanceof ExpertReview)) {
+      MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.printMessage(reviewId);
+    }
+    // since it meets the above conditions, we can endorse the review:
+    // thisReview.isItUploded = true;
+
+    MessageCli.REVIEW_IMAGE_ADDED.printMessage(reviewId);
   }
 
   public void displayTopActivities() {
