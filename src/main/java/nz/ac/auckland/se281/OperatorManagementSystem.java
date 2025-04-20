@@ -388,12 +388,27 @@ public class OperatorManagementSystem {
       MessageCli.ACTIVITY_NOT_FOUND.printMessage(activityId);
       return;
     }
+    if (thisActivity.getListOfReviews().isEmpty()) {
+      // REVIEWS_FOUND("There %s %s review%s for activity '%s'."),
+      // There are no reviews for activity 'River Rush'.
+      MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s", thisActivity.getActivityName());
+    } else if (thisActivity.getListOfReviews().size() == 1) {
+      // There is 1 review for activity 'Close Encounters of the Lake'.
+      MessageCli.REVIEWS_FOUND.printMessage("is", "1", "", thisActivity.getActivityName());
+    } else {
+      MessageCli.REVIEWS_FOUND.printMessage(
+          // There are 2 reviews for activity 'Close Encounters of the Lake'.
+          "are",
+          String.valueOf(thisActivity.getListOfReviews().size()),
+          "s",
+          thisActivity.getActivityName());
+    }
+
     // link to display review function
     // Call displayReview for each review in the list
-    // for (Review review : thisActivity.getListOfReviews()) {
-    //   review.displayReview();
-    // }
-    thisReview.displayReview();
+    for (Review review : thisActivity.getListOfReviews()) {
+      review.displayReview();
+    }
   }
 
   private Review
