@@ -325,6 +325,25 @@ public class OperatorManagementSystem {
       MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
       return;
     }
+
+    int nextReviewNumber = thisActivity.getNextReviewNumber();
+    String reviewersName = options[0];
+    String rating = options[2];
+    String reviewComment = options[3];
+    String anonymousOrNot = options[1];
+    PrivateReview newReview =
+        new PrivateReview(
+            activityId,
+            nextReviewNumber,
+            reviewersName,
+            rating,
+            reviewComment,
+            anonymousOrNot,
+            thisActivity);
+    // "%s review '%s' added successfully for activity '%s'."
+
+    MessageCli.REVIEW_ADDED.printMessage(
+        "Private", newReview.getReviewId(), thisActivity.getActivityName());
   }
 
   public void addExpertReview(String activityId, String[] options) {
@@ -332,6 +351,25 @@ public class OperatorManagementSystem {
       MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
       return;
     }
+
+    int nextReviewNumber = thisActivity.getNextReviewNumber();
+    String reviewersName = options[0];
+    String rating = options[2];
+    String reviewComment = options[3];
+    String anonymousOrNot = options[1];
+    ExpertReview newReview =
+        new ExpertReview(
+            activityId,
+            nextReviewNumber,
+            reviewersName,
+            rating,
+            reviewComment,
+            anonymousOrNot,
+            thisActivity);
+    // "%s review '%s' added successfully for activity '%s'."
+
+    MessageCli.REVIEW_ADDED.printMessage(
+        "Expert", newReview.getReviewId(), thisActivity.getActivityName());
   }
 
   public void displayReviews(String activityId) {
@@ -339,6 +377,7 @@ public class OperatorManagementSystem {
       MessageCli.ACTIVITY_NOT_FOUND.printMessage(activityId);
       return;
     }
+    // link to display review function
   }
 
   public void endorseReview(String reviewId) {

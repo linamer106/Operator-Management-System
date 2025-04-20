@@ -27,6 +27,6 @@ public class PublicReview extends Review {
           "5",
           "Public",
           publicReview.getReviewId(),
-          publicReview.reviewersName);
+          publicReview.reviewersName); //
   }
 }
