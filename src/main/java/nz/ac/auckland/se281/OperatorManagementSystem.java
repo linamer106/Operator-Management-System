@@ -2,6 +2,7 @@ package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import nz.ac.auckland.se281.Types.Location;
 
@@ -10,7 +11,7 @@ public class OperatorManagementSystem {
   private ArrayList<Operators> listOfOperators =
       new ArrayList<Operators>(); // now style fixed or different issue?
   private Map<Location, Integer> counter = new HashMap<>();
-  ArrayList<String> listOfImages =
+  private ArrayList<String> listOfImages =
       new ArrayList<String>(); // would this work if ket in expert review class?
 
   // Do not change the parameters of the constructor
@@ -495,7 +496,92 @@ public class OperatorManagementSystem {
     MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName, reviewId);
   }
 
+  // public void displayTopActivities() {
+  //   //     command displays the top activity in each location based on the average rating of the
+  //   //     fpublic and expert reviews (private reviews are not included in this calculation).
+
+  //   // It prints a header for each location, followed by the top activity in that location
+  //   // (if there is one). You don’t have to worry about handling ties in the average rating for
+  // the
+  //   // same location. so what?
+
+  //   if (listOfOperators.isEmpty()) {
+  //     for (Location location : Location.values()) {
+  //       for (Operators operator : listOfOperators) {
+  //         for (Activity activity : operator.getListOfActivities()) {
+  //           double averageRating = 0.0;
+  //           for (Review review : activity.getListOfReviews()) {
+
+  //             // If a location doesn’t have any activities, or if it doesn’t have any reviewed
+  //             // activities,
+  //             // then the message is the same: No reviewed activities found in ....
+  //             if (listOfOperators.isEmpty()) {
+  //               MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(location.getFullName());
+  //             } else if (operator.getListOfActivities().isEmpty()) {
+  //               MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(location.getFullName());
+  //             } else if (activity.getListOfReviews().isEmpty()) {
+  //               MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(location.getFullName());
+  //             } else {
+  //               if (review instanceof PublicReview) {
+  //                 averageRating += ((PublicReview) review).getRating();
+  //               } else if (review instanceof ExpertReview) {
+  //                 averageRating += ((ExpertReview) review).getRating();
+  //               }
+  //             }
+  //           } // correct bracket placement or put this top alone in a review loop?
+  //           averageRating /= activity.getListOfReviews().size();
+
+  //           MessageCli.TOP_ACTIVITY.printMessage(
+  //               location.getFullName(),
+  //               activity.getActivityName(),
+  //               String.valueOf((int) (averageRating)));
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
+
   public void displayTopActivities() {
-    // TODO implement
+    for (Location location : Location.values()) {
+      Activity topActivity = null;
+      double highestRating = -1;
+
+      for (Operators operator : listOfOperators) {
+        for (Activity activity : operator.getListOfActivities()) {
+          // if (activity.getLocation() != location) continue;
+
+          List<Review> reviews = activity.getListOfReviews();
+          double total = 0;
+          int count = 0;
+
+          for (Review review : reviews) {
+            if (review instanceof PublicReview) {
+              total += ((PublicReview) review).getRating();
+              count++;
+            } else if (review instanceof ExpertReview) {
+              total += ((ExpertReview) review).getRating();
+              count++;
+            }
+          }
+
+          if (count > 0) {
+            double avg = total / count;
+            if (avg > highestRating) {
+              highestRating = avg;
+              topActivity = activity;
+            }
+          }
+        }
+      }
+
+      if (topActivity == null) {
+        MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(location.getFullName());
+      } else {
+        MessageCli.TOP_ACTIVITY.printMessage(
+            location.getFullName(),
+            topActivity.getActivityName(),
+            String.valueOf((int) highestRating));
+      }
+    }
   }
 }

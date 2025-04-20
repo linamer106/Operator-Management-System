@@ -33,4 +33,8 @@ public class ExpertReview extends Review {
       MessageCli.REVIEW_ENTRY_IMAGES.printMessage(joinedName);
     }
   }
+
+  public double getRating() {
+    return Double.parseDouble(rating);
+  }
 }

@@ -28,4 +28,8 @@ public class PublicReview extends Review {
       MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
     }
   }
+
+  public double getRating() {
+    return Double.parseDouble(rating);
+  }
 }
