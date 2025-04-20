@@ -31,28 +31,25 @@ public class PrivateReview extends Review {
   @Override
   public void displayReview() {
 
-    for (Review review : thisActivity.getListOfReviews()) {
-      // PrivateReview privateReview = (PrivateReview) review;
-      MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-          rating, "5", "Private", getReviewId(), reviewersName); //
-      System.out.println(reviewComment);
-      // if no follow up required, immediate resolved
-      if (getFollowUpRequest().equals("n")) {
-        MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
-        return;
-      }
+    MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+        rating, "5", "Private", getReviewId(), reviewersName); //
+    System.out.println(reviewComment);
+    // if no follow up required, immediate resolved
+    if (getFollowUpRequest().equals("n")) {
+      MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
+      return;
+    }
 
-      if (!isItResolved
-          && getFollowUpRequest()
-              .equals("y")) { // don't get the ""%s\"" double quotes thing in messagecli oesnt look
-        // like
-        // that
-        MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(getEmail());
-      }
+    if (!isItResolved
+        && getFollowUpRequest()
+            .equals("y")) { // don't get the ""%s\"" double quotes thing in messagecli oesnt look
+      // like
+      // that
+      MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(getEmail());
+    }
 
-      if (isItResolved) {
-        MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(response);
-      }
+    if (isItResolved) {
+      MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(response);
     }
   }
 }

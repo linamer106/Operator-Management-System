@@ -23,17 +23,12 @@ public class ExpertReview extends Review {
 
   @Override
   public void displayReview() {
+    MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+        rating, "5", "Expert", getReviewId(), reviewersName); //
+    System.out.println(reviewComment);
 
-    for (Review review : thisActivity.getListOfReviews()) {
-
-      ExpertReview expertReview = (ExpertReview) review;
-      MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-          rating, "5", "Expert", getReviewId(), reviewersName); //
-      System.out.println(reviewComment);
-
-      if (expertReview.getWouldRecommend().equals("y")) {
-        MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
-      }
+    if (getWouldRecommend().equals("y")) {
+      MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
     }
   }
 }
