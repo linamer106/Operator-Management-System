@@ -272,7 +272,7 @@ public class OperatorManagementSystem {
     }
   }
 
-  Activity thisActivity; // if none it would come up as what?
+  private Activity thisActivity; // if none it would come up as what?
 
   public boolean isActivityIdValid(String activityId) {
     // String activityId = activityId.trim();
@@ -388,7 +388,8 @@ public class OperatorManagementSystem {
     }
   }
 
-  Review thisReview; // if none it would come up as what?
+  private Review
+      thisReview; // if none it would come up as what? do I need to specify which subclass?
 
   public boolean isReviewIdValid(String reviewId) {
 
@@ -406,29 +407,46 @@ public class OperatorManagementSystem {
     return false;
   }
 
-  boolean isItEndorsed; // if here defined as false and then inside becomes true if another method
+  // private boolean isItEndorsed; // if here defined as false and then inside becomes true if
+  // another method
 
   // after this is called using this variable would it recognise the true if it was defined inside
   // vs variable false outside?
 
   public void endorseReview(String reviewId) {
-
+    // checking if reviewId is valid:
     if (!(isReviewIdValid(reviewId))) {
       MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
       return;
     }
-
+    // checking if review is of type PublicReview:
     if (!(thisReview instanceof PublicReview)) {
       MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
     }
-
+    // since it meets the above conditions, we can endorse the review:
     thisReview.isItEndorsed = true;
 
     MessageCli.REVIEW_ENDORSED.printMessage(reviewId);
   }
 
   public void resolveReview(String reviewId, String response) {
-    // TODO implement
+
+    // Checking if the review ID is valid.
+
+    if (!(isReviewIdValid(reviewId))) {
+      MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
+      return;
+    }
+    // Checking that the resolving only happens for private reviews.
+    if (!(thisReview instanceof PrivateReview)) {
+      MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId);
+      return;
+    }
+
+    // Printing the success message when the review is resolved.
+    thisReview.isItResolved = true;
+    MessageCli.REVIEW_RESOLVED.printMessage(reviewId);
+    thisReview.response = response;
   }
 
   public void uploadReviewImage(String reviewId, String imageName) {

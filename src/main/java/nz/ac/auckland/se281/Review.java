@@ -9,7 +9,9 @@ public abstract class Review {
   protected String reviewId;
   protected String activityId;
   protected Activity thisActivity;
-  protected boolean isItEndorsed;
+  protected boolean isItEndorsed = false; // would it change based on operarormanagement code?
+  protected boolean isItResolved = false;
+  protected String response;
 
   public Review(
       String activityId,

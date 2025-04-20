@@ -1,8 +1,8 @@
 package nz.ac.auckland.se281;
 
 public class ExpertReview extends Review {
-  String wouldRecommend;
-  Activity thisActivity;
+  private String wouldRecommend;
+  private Activity thisActivity;
 
   public ExpertReview(
       String activityId,
