@@ -1,7 +1,7 @@
 package nz.ac.auckland.se281;
 
 public class ExpertReview extends Review {
-  String isItRecommended;
+  String wouldRecommend;
   Activity thisActivity;
 
   public ExpertReview(
@@ -10,10 +10,10 @@ public class ExpertReview extends Review {
       String reviewersName,
       String rating,
       String reviewComment,
-      String isItRecommended,
+      String wouldRecommend,
       Activity thisActivity) {
     super(activityId, reviewNumber, reviewersName, rating, reviewComment);
-    this.isItRecommended = isItRecommended;
+    this.wouldRecommend = wouldRecommend;
   }
 
   @Override

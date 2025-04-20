@@ -325,12 +325,15 @@ public class OperatorManagementSystem {
       MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
       return;
     }
+    //// activityId, nextReviewNumber, reviewersName, rating, reviewComment, email, followUpRequest,
+    // thisActivity
 
     int nextReviewNumber = thisActivity.getNextReviewNumber();
     String reviewersName = options[0];
     String rating = options[2];
     String reviewComment = options[3];
-    String anonymousOrNot = options[1];
+    String email = options[1];
+    String followUpRequest = options[4];
     PrivateReview newReview =
         new PrivateReview(
             activityId,
@@ -338,7 +341,8 @@ public class OperatorManagementSystem {
             reviewersName,
             rating,
             reviewComment,
-            anonymousOrNot,
+            email,
+            followUpRequest,
             thisActivity);
     // "%s review '%s' added successfully for activity '%s'."
 
@@ -354,9 +358,9 @@ public class OperatorManagementSystem {
 
     int nextReviewNumber = thisActivity.getNextReviewNumber();
     String reviewersName = options[0];
-    String rating = options[2];
-    String reviewComment = options[3];
-    String anonymousOrNot = options[1];
+    String rating = options[1];
+    String reviewComment = options[2];
+    String wouldRecommend = options[3];
     ExpertReview newReview =
         new ExpertReview(
             activityId,
@@ -364,7 +368,7 @@ public class OperatorManagementSystem {
             reviewersName,
             rating,
             reviewComment,
-            anonymousOrNot,
+            wouldRecommend,
             thisActivity);
     // "%s review '%s' added successfully for activity '%s'."
 
