@@ -26,26 +26,35 @@ public class PrivateReview extends Review {
     this.followUpRequest = followUpRequest;
   }
 
-  @Override
-  public void displayReview() {
-    super.displayReview();
-    MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-        rating, "5", "Private", getReviewId(), reviewersName); //
-    System.out.println(reviewComment);
-    // if no follow up required, immediate resolved
-    if (followUpRequest.equals("n")) {
-      MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
-      return;
-    }
-
-    if (!isItResolved
-        && followUpRequest.equals(
-            "y")) { // don't get the ""%s\"" double quotes thing in messagecli oesnt look like that
-      MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(email);
-    }
-
-    if (isItResolved) {
-      MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(response);
-    }
+  public String getFollowUpRequest() {
+    return followUpRequest;
   }
+
+  public String getEmail() {
+    return email;
+  }
+
+  // @Override
+  // public void displayReview() {
+  //   super.displayReview();
+  //   MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+  //       rating, "5", "Private", getReviewId(), reviewersName); //
+  //   System.out.println(reviewComment);
+  //   // if no follow up required, immediate resolved
+  //   if (followUpRequest.equals("n")) {
+  //     MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
+  //     return;
+  //   }
+
+  //   if (!isItResolved
+  //       && followUpRequest.equals(
+  //           "y")) { // don't get the ""%s\"" double quotes thing in messagecli oesnt look like
+  // that
+  //     MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(email);
+  //   }
+
+  //   if (isItResolved) {
+  //     MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(response);
+  //   }
+  // }
 }

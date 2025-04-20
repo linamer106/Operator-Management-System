@@ -14,19 +14,19 @@ public class PublicReview extends Review {
       Activity thisActivity) {
     super(activityId, reviewNumber, reviewersName, rating, reviewComment);
     if (anonymousOrNot.equals("y")) { // so this wouldnt work if I used == instead?
-      reviewersName = "Anonymous";
+      this.reviewersName = "Anonymous";
     }
   }
 
-  @Override
-  public void displayReview() {
-    super.displayReview();
-    MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-        rating, "5", "Public", getReviewId(), reviewersName); //
-    System.out.println(reviewComment);
+  // @Override
+  // public void displayReview() {
+  //   super.displayReview();
+  //   MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+  //       rating, "5", "Public", getReviewId(), reviewersName); //
+  //   System.out.println(reviewComment);
 
-    if (isItEndorsed) { // implement this
-      MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
-    }
-  }
+  //   if (isItEndorsed) { // implement this
+  //     MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
+  //   }
+  // }
 }

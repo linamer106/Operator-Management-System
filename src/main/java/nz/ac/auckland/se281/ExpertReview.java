@@ -16,15 +16,19 @@ public class ExpertReview extends Review {
     this.wouldRecommend = wouldRecommend;
   }
 
-  @Override
-  public void displayReview() {
-    super.displayReview();
-    MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-        rating, "5", "Expert", getReviewId(), reviewersName); //
-    System.out.println(reviewComment);
-
-    if (wouldRecommend.equals("y")) {
-      MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
-    }
+  public String getWouldRecommend() {
+    return wouldRecommend;
   }
+
+  // @Override
+  // public void displayReview() {
+  //   super.displayReview();
+  //   MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+  //       rating, "5", "Expert", getReviewId(), reviewersName); //
+  //   System.out.println(reviewComment);
+
+  //   if (wouldRecommend.equals("y")) {
+  //     MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
+  //   }
+  // }
 }
