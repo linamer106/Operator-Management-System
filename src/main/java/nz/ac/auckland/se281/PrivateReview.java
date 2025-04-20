@@ -33,7 +33,7 @@ public class PrivateReview extends Review {
 
     MessageCli.REVIEW_ENTRY_HEADER.printMessage(
         rating, "5", "Private", getReviewId(), reviewersName); //
-    System.out.println(reviewComment);
+    MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(reviewComment);
     // if no follow up required, immediate resolved
     if (getFollowUpRequest().equals("n")) {
       MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
