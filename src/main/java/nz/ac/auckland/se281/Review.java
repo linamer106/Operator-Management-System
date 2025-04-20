@@ -11,7 +11,9 @@ public abstract class Review {
   protected Activity thisActivity;
   protected boolean isItEndorsed = false; // would it change based on operarormanagement code?
   protected boolean isItResolved = false;
+  protected boolean isItUploded = false;
   protected String response;
+  protected String imageName;
 
   public Review(
       String activityId,

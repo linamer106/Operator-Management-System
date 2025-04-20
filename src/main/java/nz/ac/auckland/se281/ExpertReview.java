@@ -29,5 +29,8 @@ public class ExpertReview extends Review {
     if (getWouldRecommend().equals("y")) {
       MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
     }
+    if (isItUploded) {
+      MessageCli.REVIEW_ENTRY_IMAGES.printMessage(imageName);
+    }
   }
 }

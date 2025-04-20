@@ -482,10 +482,11 @@ public class OperatorManagementSystem {
     if (!(thisReview instanceof ExpertReview)) {
       MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.printMessage(reviewId);
     }
-    // since it meets the above conditions, we can endorse the review:
-    // thisReview.isItUploded = true;
+    // since it meets the above conditions, we can upload the image:
+    thisReview.isItUploded = true;
+    thisReview.imageName = imageName;
 
-    MessageCli.REVIEW_IMAGE_ADDED.printMessage(reviewId);
+    MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName, reviewId);
   }
 
   public void displayTopActivities() {
