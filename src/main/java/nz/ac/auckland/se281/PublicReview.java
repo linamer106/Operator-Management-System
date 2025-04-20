@@ -3,7 +3,6 @@ package nz.ac.auckland.se281;
 public class PublicReview extends Review {
   private String anonymousOrNot;
   private Activity thisActivity;
-  private boolean isItEndorsed;
 
   public PublicReview(
       String activityId,

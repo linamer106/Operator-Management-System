@@ -9,6 +9,7 @@ public abstract class Review {
   protected String reviewId;
   protected String activityId;
   protected Activity thisActivity;
+  protected boolean isItEndorsed;
 
   public Review(
       String activityId,

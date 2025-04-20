@@ -401,7 +401,13 @@ public class OperatorManagementSystem {
     return false;
   }
 
+  boolean isItEndorsed; // if here defined as false and then inside becomes true if another method
+
+  // after this is called using this variable would it recognise the true if it was defined inside
+  // vs variable false outside?
+
   public void endorseReview(String reviewId) {
+
     if (!(isReviewIdValid(reviewId))) {
       MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
       return;
@@ -410,6 +416,10 @@ public class OperatorManagementSystem {
     if (!(thisReview instanceof PublicReview)) {
       MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
     }
+
+    thisReview.isItEndorsed = true;
+
+    MessageCli.REVIEW_ENDORSED.printMessage(reviewId);
   }
 
   public void resolveReview(String reviewId, String response) {
