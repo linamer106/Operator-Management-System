@@ -378,10 +378,38 @@ public class OperatorManagementSystem {
       return;
     }
     // link to display review function
+    for (Review review : thisActivity.getListOfReviews()) {
+      review.displayReview();
+    }
+  }
+
+  Review thisReview; // if none it would come up as what?
+
+  public boolean isReviewIdValid(String reviewId) {
+
+    for (Operators operator : listOfOperators) {
+      for (Activity activity : operator.getListOfActivities()) {
+        for (Review review :
+            activity.getListOfReviews()) { // do I need to do one loop for each review subclass???
+          if (review.getReviewId().toLowerCase().contains(reviewId.trim().toLowerCase())) {
+            thisReview = review;
+            return true;
+          }
+        }
+      }
+    }
+    return false;
   }
 
   public void endorseReview(String reviewId) {
-    // TODO implement
+    if (!(isReviewIdValid(reviewId))) {
+      MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
+      return;
+    }
+
+    if (!(thisReview instanceof PublicReview)) {
+      MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
+    }
   }
 
   public void resolveReview(String reviewId, String response) {

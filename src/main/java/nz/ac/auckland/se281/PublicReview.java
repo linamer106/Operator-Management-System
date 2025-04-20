@@ -3,6 +3,7 @@ package nz.ac.auckland.se281;
 public class PublicReview extends Review {
   private String anonymousOrNot;
   private Activity thisActivity;
+  private boolean isItEndorsed;
 
   public PublicReview(
       String activityId,
@@ -21,12 +22,10 @@ public class PublicReview extends Review {
   @Override
   public void displayReview() {
     super.displayReview();
-    for (Review publicReview : thisActivity.getListOfReviews())
-      MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-          publicReview.rating,
-          "5",
-          "Public",
-          publicReview.getReviewId(),
-          publicReview.reviewersName); //
+    MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+        rating, "5", "Public", getReviewId(), reviewersName); //
+    if (isItEndorsed) { // implement this
+      MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
+    }
   }
 }

@@ -15,4 +15,11 @@ public class ExpertReview extends Review {
     super(activityId, reviewNumber, reviewersName, rating, reviewComment);
     this.isItRecommended = isItRecommended;
   }
+
+  @Override
+  public void displayReview() {
+    super.displayReview();
+    MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+        rating, "5", "Expert", getReviewId(), reviewersName); //
+  }
 }
