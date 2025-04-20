@@ -383,7 +383,8 @@ public class OperatorManagementSystem {
     }
     // link to display review function
     for (Review review : thisActivity.getListOfReviews()) {
-      review.displayReview();
+      review.displayReview(); // will this repeatedlt print title? so need to call each type
+      // indivisually?
     }
   }
 

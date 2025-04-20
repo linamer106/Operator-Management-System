@@ -31,5 +31,6 @@ public class PrivateReview extends Review {
     super.displayReview();
     MessageCli.REVIEW_ENTRY_HEADER.printMessage(
         rating, "5", "Private", getReviewId(), reviewersName); //
+    System.out.println(reviewComment);
   }
 }

@@ -23,6 +23,8 @@ public class PublicReview extends Review {
     super.displayReview();
     MessageCli.REVIEW_ENTRY_HEADER.printMessage(
         rating, "5", "Public", getReviewId(), reviewersName); //
+    System.out.println(reviewComment);
+
     if (isItEndorsed) { // implement this
       MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
     }

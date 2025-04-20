@@ -21,5 +21,10 @@ public class ExpertReview extends Review {
     super.displayReview();
     MessageCli.REVIEW_ENTRY_HEADER.printMessage(
         rating, "5", "Expert", getReviewId(), reviewersName); //
+    System.out.println(reviewComment);
+
+    if (wouldRecommend.equals("y")) {
+      MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
+    }
   }
 }
