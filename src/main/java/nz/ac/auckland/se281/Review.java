@@ -24,9 +24,17 @@ public abstract class Review {
       String reviewComment) {
     this.activityId = activityId;
     this.reviewersName = reviewersName;
-    this.rating = rating;
     this.reviewComment = reviewComment;
     this.reviewNumber = reviewNumber;
+    this.rating = rating;
+
+    if (Integer.parseInt(rating) < 1) {
+      this.rating = String.valueOf(1);
+    }
+
+    if (Integer.parseInt(rating) > 5) {
+      this.rating = String.valueOf(5);
+    }
   }
 
   public String getReviewId() {

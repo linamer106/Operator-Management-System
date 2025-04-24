@@ -448,6 +448,7 @@ public class OperatorManagementSystem {
     // checking if review is of type PublicReview:
     if (!(thisReview instanceof PublicReview)) {
       MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
+      return;
     }
     // since it meets the above conditions, we can endorse the review:
     thisReview.isItEndorsed = true;
@@ -484,6 +485,7 @@ public class OperatorManagementSystem {
     // checking if review is of type ExpertReview:
     if (!(thisReview instanceof ExpertReview)) {
       MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.printMessage(reviewId);
+      return;
     }
     // since it meets the above conditions, we can upload the image:
     thisReview.isItUploded = true;

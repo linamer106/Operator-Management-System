@@ -5,8 +5,11 @@ import static nz.ac.auckland.se281.Main.Command.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 import org.junit.FixMethodOrder;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.Timeout;
 import org.junit.runner.RunWith;
 import org.junit.runners.MethodSorters;
 import org.junit.runners.Suite;
@@ -20,6 +23,8 @@ import org.junit.runners.Suite.SuiteClasses;
   MainTestOLd.YourTests.class,
 })
 public class MainTestOLd {
+  /** Timeout if test runs longer than 10 seconds */
+  @Rule public Timeout timeout = new Timeout(10, TimeUnit.SECONDS);
 
   @FixMethodOrder(MethodSorters.NAME_ASCENDING)
   public static class Task1 extends CliTest {
