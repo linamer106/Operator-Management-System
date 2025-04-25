@@ -554,7 +554,9 @@ public class OperatorManagementSystem {
       for (Operators operator : listOfOperators) {
         for (Activity activity : operator.getListOfActivities()) {
           // if not looking for the location specified by the loop, skip to the next iteration
-          if (operator.getLocationName() != location) continue;
+          if (operator.getLocationName() != location) {
+            continue;
+          }
 
           List<Review> reviews = activity.getListOfReviews();
           // initialise the total and count variables to calculate the average rating
