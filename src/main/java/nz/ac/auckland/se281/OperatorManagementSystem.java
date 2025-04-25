@@ -544,19 +544,26 @@ public class OperatorManagementSystem {
   // }
 
   public void displayTopActivities() {
+    // need a top location for each location so loop through it
     for (Location location : Location.values()) {
+      // initialise the top activity and highest rating to avoid null pointer exception
       Activity topActivity = null;
       double highestRating = -1;
 
+      // looping through the list of operators and their activities
       for (Operators operator : listOfOperators) {
         for (Activity activity : operator.getListOfActivities()) {
-          // if (activity.getLocation() != location) continue;
+          // if not looking for the location specified by the loop, skip to the next iteration
+          if (operator.getLocationName() != location) continue;
 
           List<Review> reviews = activity.getListOfReviews();
+          // initialise the total and count variables to calculate the average rating
           double total = 0;
           int count = 0;
 
           for (Review review : reviews) {
+            // loop through the reviews and check if they are public or expert and adding their
+            // rating and keeping count of them
             if (review instanceof PublicReview) {
               total += ((PublicReview) review).getRating();
               count++;
