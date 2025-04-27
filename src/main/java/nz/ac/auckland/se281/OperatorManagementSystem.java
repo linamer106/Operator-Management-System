@@ -244,11 +244,10 @@ public class OperatorManagementSystem {
                   .getLocationName()
                   .getLocationAbbreviation()
                   .toLowerCase()
-                  .contains(keyword.toLowerCase())
-              || operator
-                  .getOperatorName()
-                  .toLowerCase()
-                  .contains(keyword.toLowerCase())) { // that last conition keep?
+                  .contains(keyword.toLowerCase())) { // that last conition keep?|| operator
+            // .getOperatorName()
+            // .toLowerCase()
+            // .contains(keyword.toLowerCase())
             matchingActivities.add(
                 MessageCli.ACTIVITY_ENTRY.getMessage(
                     activity.getActivityName(),
